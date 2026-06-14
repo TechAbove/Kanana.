@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kanana's Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* MAIN PAGE STYLES - Black & Gold */
+        body {
+            background: linear-gradient(145deg, #0a0a0a 0%, #131313 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Merriweather', system-ui, -apple-system, 'Roboto', sans-serif;
+            color: #e6c87c;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem 1.5rem 2rem 1.5rem;
+        }
+
+        .hero-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-title h1 {
+            font-size: clamp(1.8rem, 6vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f9e0a0 0%, #d4af37 40%, #b8860b 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3), 0 0 8px rgba(212, 175, 55, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-gold {
+            font-size: 1rem;
+            color: #c9a03d;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        .about-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+        
+        .about-btn {
+            background: linear-gradient(135deg, #1f1a0c, #0f0e07);
+            border: 2px solid #d4af37;
+            padding: 0.85rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #f5d742;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
+            cursor: pointer;
+            background: none;
+            font-family: inherit;
+        }
+        
+        .about-btn:hover {
+            background: linear-gradient(135deg, #2a2412, #1c180a);
+            border-color: #f7e05e;
+            color: #ffea9e;
+            transform: scale(1.02);
+            box-shadow: 0 6px 18px rgba(212,175,55,0.4);
+        }
+        
+        .btn-icon {
+            font-size: 1.3rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 2rem 1.5rem;
+            justify-items: center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 0.5rem;
+        }
+
+        .food-card {
+            background: #101010;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(212, 175, 55, 0.2);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            position: relative;
+            width: 100%;
+            max-width: 260px;
+            backdrop-filter: blur(2px);
+        }
+
+        .food-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #b8860b, #f5d742, #d4af37, #b57c1c);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #d4af37;
+            box-shadow: 0 28px 36px -12px rgba(212, 175, 55, 0.3), 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .food-card img {
+            width: 100%;
+            aspect-ratio: 1 / 0.95;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            background: #1f1a0c;
+            filter: brightness(1.02) contrast(1.05);
+        }
+
+        .food-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .card-caption {
+            background: #0c0c0c;
+            padding: 0.7rem 0.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #dbb42c;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+        }
+
+        .gold-divider {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, #c9a03d, #f7e05e, #c9a03d);
+            margin: 1.5rem auto 0.5rem auto;
+            border-radius: 4px;
+        }
+
+        /* HOMEPAGE FOOTER - NOW GOLDEN (changed from black to gold) */
+        .footer {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-top: 2px solid #ffd700;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            font-family: 'Segoe UI', system-ui;
+            margin-top: 2rem;
+            position: relative;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #1a1a1a;
+            background: rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            font-weight: 700;
+        }
+
+        .copyright span {
+            font-weight: 800;
+            color: #0a0a0a;
+            margin-right: 4px;
+        }
+
+        .footer small {
+            opacity: 0.8;
+            font-size: 0.75rem;
+            color: #2c2c2c;
+            font-weight: 500;
+        }
+
+        .gold-heart {
+            color: #ff3366;
+            font-size: 0.9rem;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; text-shadow: 0 0 0px #ff6699;}
+            100% { opacity: 1; text-shadow: 0 0 4px #ff6699;}
+        }
+
+        /* ABOUT PAGE STYLES - PINK & WHITE THEME (completely changed) */
+        .about-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4ed 100%);
+            z-index: 1000;
+            overflow-y: auto;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        .about-page.active {
+            display: block;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(255, 105, 180, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-header {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            padding: 2.5rem;
+            text-align: center;
+            border-bottom: 3px solid #ffb6c1;
+            position: relative;
+        }
+
+        .about-header::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ffb6c1, #ff69b4, #ff1493, #ffb6c1);
+        }
+
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .about-header .leaf-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .about-content {
+            padding: 3rem 2.5rem;
+            background: white;
+        }
+
+        .about-message {
+            text-align: center;
+        }
+
+        .welcome-heart {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-message p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a3040;
+            margin: 1.5rem 0;
+            font-weight: 500;
+        }
+
+        .thank-you-message {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ed);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border-left: 5px solid #ff69b4;
+            border-right: 1px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .thank-you-message p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+            color: #4a3040;
+        }
+
+        .highlight {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #b04e7a;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+        }
+
+        .close-btn:hover {
+            background: linear-gradient(135deg, #ff1493, #c71585);
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(255, 105, 180, 0.5);
+        }
+
+        /* About Page Footer - Gold Color (stays gold as requested) */
+        .about-footer {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            padding: 1.5rem;
+            text-align: center;
+            color: #1a1a1a;
+            border-top: 2px solid #ffd700;
+        }
+
+        .about-footer .copyright-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #0a0a0a;
+        }
+
+        .about-footer small {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                margin: 1rem;
+            }
+            .about-content {
+                padding: 1.5rem;
+            }
+            .about-header h1 {
+                font-size: 1.8rem;
+            }
+            .about-message p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 1rem;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            .card-caption {
+                font-size: 0.65rem;
+                padding: 0.5rem 0.3rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background: #ff69b4;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- MAIN PAGE - Black & Gold Theme -->
+<div class="main-content">
+    <div class="hero-title">
+        <h1>KANANA'S RESTAURANT</h1>
+        <div class="sub-gold">Where Every Bite Tells a Golden Story</div>
+        <div class="gold-divider"></div>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #cdad5e; max-width: 600px; margin-left: auto; margin-right: auto;">
+            🍽️ Authentic flavors | Royal atmosphere | Black & Gold Legacy
+        </p>
+    </div>
+
+    <!-- About Button - opens about page -->
+    <div class="about-btn-wrapper">
+        <button onclick="openAboutPage()" class="about-btn">
+            <span class="btn-icon">👑</span> ABOUT KANANA'S <span class="btn-icon">✨</span>
+        </button>
+    </div>
+
+    <!-- Image gallery with 8 images (I.jpg removed) -->
+    <div class="gallery">
+        <div class="food-card">
+            <img src="A.jpg" alt="Grilled signature steak - Kanana's gold edition">
+            <div class="card-caption">✦ GOLDEN GRILL ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="B.jpg" alt="Exotic chef's special">
+            <div class="card-caption">✦ CHEF'S AMBROSIA ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="C.jpg" alt="Savory gold crusted dish">
+            <div class="card-caption">✦ CRISPY DELIGHT ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="D.jpg" alt="Royal golden pasta">
+            <div class="card-caption">✦ PASTA REGALE ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="E.jpg" alt="Seafood gold experience">
+            <div class="card-caption">✦ SEA & GOLD ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="F.jpg" alt="Slow cooked gold infusion">
+            <div class="card-caption">✦ BRAISED ROYALTY ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="G.jpg" alt="Exquisite gourmet plate">
+            <div class="card-caption">✦ GOURMET OPULENCE ✦</div>
+        </div>
+        <div class="food-card">
+            <img src="H.jpg" alt="Decadent gold leaf dessert">
+            <div class="card-caption">✦ GILDED SWEETS ✦</div>
+        </div>
+    </div>
+    <div class="gold-divider" style="width: 80px; margin-top: 2rem;"></div>
+    <p style="text-align: center; font-size: 0.85rem; margin-top: 1rem; color: #b58e3a;">Experience the finest dining — where black elegance meets golden perfection.</p>
+</div>
+
+<!-- HOMEPAGE FOOTER - NOW GOLDEN THEME -->
+<footer class="footer">
+    <div class="footer-content">
+        <p class="copyright">
+            <span>©</span> COPYRIGHT <span>✦</span> KANANA'S RESTAURANT
+        </p>
+        <small>All Rights Reserved | Crafted with <span class="gold-heart">❤️</span> & golden passion</small>
+        <p style="font-size: 0.7rem; letter-spacing: 0.5px; color: #2c2c2c;">Fine dining since 2025 | Black & Gold Collection</p>
+    </div>
+</footer>
+
+<!-- ABOUT PAGE - PINK & WHITE THEME with Gold Footer -->
+<div id="aboutPage" class="about-page">
+    <div class="about-container">
+        <div class="about-header">
+            <span class="leaf-icon">🌸👑🌸</span>
+            <h1>About Kanana</h1>
+        </div>
+        <div class="about-content">
+            <div class="about-message">
+                <div class="welcome-heart">💖🍽️💖</div>
+                <p><strong>Dear my esteemed Customers,</strong></p>
+                <p>Thank you for choosing <strong class="highlight">Kanana's Restaurant</strong>.</p>
+                <div class="thank-you-message">
+                    <p>✨ <strong>Feel loved.</strong> ✨</p>
+                    <p>🌸 Every dish is prepared with passion, every moment is crafted with tenderness. 🌸</p>
+                </div>
+                <p class="signature">With warmest affection,<br><strong>Kanana's Restaurant</strong></p>
+                <p style="font-size: 1.1rem; margin-top: 1rem; color: #ff1493;"><strong>THANK YOU</strong> for choosing us.</p>
+                <p style="font-size: 0.9rem; color: #b04e7a;">Your happiness is our sweetest treasure 💖🌸💖</p>
+                <button class="close-btn" onclick="closeAboutPage()">
+                    ✨ Back to Restaurant ✨
+                </button>
+            </div>
+        </div>
+        <div class="about-footer">
+            <p class="copyright-text">
+                <span>©</span> COPYRIGHT <span>✦</span> KANANA'S RESTAURANT
+            </p>
+            <small>All Rights Reserved | Serving with Love & Excellence</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openAboutPage() {
+        document.getElementById('aboutPage').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeAboutPage() {
+        document.getElementById('aboutPage').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close about page when clicking outside the container
+    document.getElementById('aboutPage').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeAboutPage();
+        }
+    });
+</script>
+
+</body>
+</html>
+```
